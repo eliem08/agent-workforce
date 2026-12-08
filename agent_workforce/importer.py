@@ -49,11 +49,13 @@ def _money(where: str, v: str) -> float:
     return x
 
 
-def import_csv(wf: Workforce, kind: str, path: str) -> dict:
-    """Apply the file to wf. Returns counts; raises ValueError (and changes nothing) on any bad row."""
+def import_csv(wf: Workforce, kind: str, path: str, rows: list | None = None) -> dict:
+    """Apply the file to wf. Returns counts; raises ValueError (and changes nothing) on any bad row.
+
+    `rows` (line number, row) replaces reading `path` as our own CSV, for the Okta and Entra presets."""
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {KINDS}")
-    rows = _rows(path, kind)
+    rows = rows if rows is not None else _rows(path, kind)
     plan, seen = [], set()
     for n, r in rows:
         where = f"{path} line {n}"
@@ -66,7 +68,8 @@ def import_csv(wf: Workforce, kind: str, path: str) -> dict:
             seen.add(aid)
             for col in ("role", "manager", "cost_center"):
                 if not r[col]:
-                    raise ValueError(f"{where}: {col} is empty")
+                    hint = {"manager": " (give --manager)", "cost_center": " (no department or cost center)"}
+                    raise ValueError(f"{where}: {aid}: {col} is empty{hint.get(col, '')}")
             budget = _money(where, r["monthly_budget"])
             template = r.get("template") or "default"
             if template not in ONBOARDING:

@@ -1,0 +1,5 @@
+id,status,created,login,email,firstName,lastName,displayName,title,department,costCenter,manager
+00u1a2b3c,ACTIVE,2026-09-02T10:11:00.000Z,support-bot@acme.com,support-bot@acme.com,Support,Bot,Support Bot,tier-1 support,Customer Experience,CX,maria@acme.com
+00u4d5e6f,ACTIVE,2026-10-15T08:00:00.000Z,invoice-bot@acme.com,invoice-bot@acme.com,Invoice,Bot,Invoice Bot,AP clerk,Finance,FIN,
+00u7g8h9i,DEPROVISIONED,2025-04-01T08:00:00.000Z,old-scraper-bot@acme.com,old-scraper-bot@acme.com,Old,Scraper,Old Scraper Bot,research,Growth,GRW,sam@acme.com
+00u0j1k2l,ACTIVE,2024-01-10T08:00:00.000Z,maria@acme.com,maria@acme.com,Maria,Lopez,Maria Lopez,Head of CX,Customer Experience,CX,ceo@acme.com

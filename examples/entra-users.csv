@@ -1,0 +1,5 @@
+userPrincipalName,displayName,surname,mail,givenName,id,userType,jobTitle,department,accountEnabled,usageLocation,createdDateTime
+triage-agent@acme.onmicrosoft.com,Triage Agent,,triage-agent@acme.com,,7f1c0a2e-0000-4000-8000-000000000001,Member,ticket triage,IT,True,US,2026-11-03T09:30:00Z
+report-agent@acme.onmicrosoft.com,Report Agent,,,,7f1c0a2e-0000-4000-8000-000000000002,Member,,Finance,True,US,2026-11-20T09:30:00Z
+legacy-agent@acme.onmicrosoft.com,Legacy Agent,,,,7f1c0a2e-0000-4000-8000-000000000003,Member,batch jobs,IT,False,US,2025-02-01T09:30:00Z
+dev@acme.com,Dev Patel,Patel,dev@acme.com,Dev,7f1c0a2e-0000-4000-8000-000000000004,Member,Engineer,IT,True,US,2023-06-01T09:30:00Z

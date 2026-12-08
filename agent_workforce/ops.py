@@ -71,6 +71,10 @@ def add_ops(sub):
         help="agents: agent_id, role, manager, cost_center, monthly_budget[, start, template]; "
         "spend: agent_id, month, cost; credentials: agent_id, credential",
     )
+    p.add_argument("--from", dest="source", choices=["okta", "entra"], help="agents from an Okta or Entra user export")
+    p.add_argument("--manager", default="", help="with --from: manager for accounts whose export has none")
+    p.add_argument("--monthly-budget", default="", help="with --from: budget for every imported agent")
+    p.add_argument("--match", default="", help="with --from: only accounts whose id or name contains this")
     p = sub.add_parser("checklist", help="show the onboarding checklist, or tick an item with --done")
     p.add_argument("agent_id")
     p.add_argument("--done", action="append", default=[], help="item completed (repeatable)")
@@ -121,8 +125,19 @@ def _run(wf: Workforce, a):
         w = wf.hire(a.agent_id, a.role, a.manager, a.cost_center, a.monthly_budget, start, a.template)
         print(f"hired {w.agent_id} as {w.role}; onboarding has {len(w.checklist)} steps (see `checklist`)")
     elif c == "import":
-        n = import_csv(wf, a.kind, a.file)
+        rows, disabled = None, 0
+        if a.source:
+            if a.kind != "agents":
+                raise ValueError("--from reads agents only; spend and credentials use our CSV columns")
+            if not a.monthly_budget:
+                raise ValueError("--from needs --monthly-budget (exports carry no budget)")
+            from .presets import read_export
+
+            rows, disabled = read_export(a.file, a.source, a.manager, a.monthly_budget, a.match)
+        n = import_csv(wf, a.kind, a.file, rows)
         print(f"imported {a.kind}: {n['added']} added, {n['updated']} updated, {n['skipped']} unchanged")
+        if disabled:
+            print(f"left out {disabled} disabled account(s)")
     elif c == "checklist":
         for item in a.done:
             wf.complete(a.agent_id, item)

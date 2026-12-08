@@ -102,6 +102,25 @@ agent-workforce import spend examples/spend.csv       # agent_id, month, cost
 agent-workforce report --month 2026-11
 ```
 
+## Import agents from Okta or Microsoft Entra
+
+```bash
+agent-workforce import agents okta-users.csv --from okta --match bot --manager ops@acme.com --monthly-budget 300
+agent-workforce import agents entra-users.csv --from entra --match agent --monthly-budget 250
+```
+
+- **What it reads:** the user CSV each identity provider exports. Account id, title, manager, cost center or
+  department, and created date are mapped to the agents import. Header names are matched without regard to case
+  or spacing; examples are in `examples/okta-users.csv` and `examples/entra-users.csv`.
+- **Disabled accounts are left out:** Okta `DEPROVISIONED` or `SUSPENDED`, Entra `accountEnabled` False. They
+  are counted in the output.
+- **`--match`** keeps only accounts whose id or name contains the text, since exports list people too.
+- **Gaps are filled:** exports rarely carry a manager or a budget, so `--manager` and `--monthly-budget` fill
+  them. A row still missing a manager or cost center stops the whole import and is named.
+- **Same rules as the CSV import:** one bad row changes nothing, and running it again updates instead of
+  duplicating.
+- **Not yet tested live:** the column names come from each provider's documented export, not a real tenant.
+
 ## Roadmap
 
 - Sync credentials with agentwarden (auto-revoke on offboard)
